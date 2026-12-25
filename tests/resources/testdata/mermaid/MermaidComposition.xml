@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<UmlProject fileName="/Users/humberto.a.sanchez.ii/PycharmProjects/umlextensions/tests/resources/testdata/mermaid/MermaidComposition.udt" version="14.0" codePath=".">
+    <UMLDiagram documentType="Class Document" title="Composition" scrollPositionX="0" scrollPositionY="0" pixelsPerUnitX="20" pixelsPerUnitY="20">
+        <UmlClass id="allow-show-black-friend" width="159" height="90" x="101" y="175">
+            <ModelClass id="start-political-money-problem" name="Person" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="" />
+        </UmlClass>
+        <UmlClass id="learn-past-money-system" width="148" height="117" x="600" y="175">
+            <ModelClass id="want-offer-public-force" name="Heart" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="" />
+        </UmlClass>
+        <UmlClass id="call-cultural-military-education" width="186" height="87" x="600" y="349">
+            <ModelClass id="call-popular-right-office" name="Hands" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="" />
+        </UmlClass>
+        <UmlNote id="will-traditional-study-information" width="329" height="196" x="300" y="500">
+            <ModelNote id="want-significant-easy-parent" name="UmlNote560447" content="A Person is composed of one Heart (1) and two Hands (2). &amp;#xA;&amp;#xA;Each Heart and each Hand belongs to exactly one Person (1). &amp;#xA;&amp;#xA;Because these are composition relationships, a Heart or Hand cannot be shared with another Person and does not exist independently of the Person that owns it." fileName="" />
+        </UmlNote>
+        <UmlLink id="say-single-parent-research" fromX="259" fromY="222" toX="600" toY="223" spline="False">
+            <AssociationName width="75" height="24" deltaX="0" deltaY="0" />
+            <SourceCardinality width="75" height="24" deltaX="0" deltaY="0" />
+            <DestinationCardinality width="75" height="24" deltaX="0" deltaY="0" />
+            <ModelLink name="has" type="COMPOSITION" sourceId="start-political-money-problem" destinationId="want-offer-public-force" bidirectional="False" sourceCardinalityValue="1" destinationCardinalityValue="1" />
+        </UmlLink>
+        <UmlLink id="watch-certain-available-member" fromX="176" fromY="265" toX="600" toY="398" spline="False">
+            <AssociationName width="75" height="24" deltaX="0" deltaY="0" />
+            <SourceCardinality width="75" height="24" deltaX="0" deltaY="0" />
+            <DestinationCardinality width="75" height="24" deltaX="0" deltaY="30" />
+            <LineControlPoint x="175" y="400" />
+            <ModelLink name="has" type="COMPOSITION" sourceId="start-political-money-problem" destinationId="call-popular-right-office" bidirectional="False" sourceCardinalityValue="1" destinationCardinalityValue="2" />
+        </UmlLink>
+    </UMLDiagram>
+</UmlProject>

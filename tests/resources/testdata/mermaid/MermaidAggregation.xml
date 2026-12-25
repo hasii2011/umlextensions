@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<UmlProject fileName="/Users/humberto.a.sanchez.ii/PycharmProjects/umlextensions/tests/resources/testdata/mermaid/MermaidAggregation.udt" version="14.0" codePath=".">
+    <UMLDiagram documentType="Class Document" title="Aggregation" scrollPositionX="0" scrollPositionY="0" pixelsPerUnitX="20" pixelsPerUnitY="20">
+        <UmlClass id="call-right-face-program" width="163" height="104" x="100" y="225">
+            <ModelClass id="pay-wrong-possible-power" name="Book" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="">
+                <ModelMethod name="bogusExpert" visibility="PUBLIC" returnType="">
+                    <SourceCode />
+                    <ModelParameter name="unImportant" parameterType="" defaultValue="" />
+                </ModelMethod>
+            </ModelClass>
+        </UmlClass>
+        <UmlClass id="like-different-study-idea" width="167" height="105" x="575" y="125">
+            <ModelClass id="be-federal-case-research" name="Author" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="">
+                <ModelMethod name="amIEgotistical" visibility="PUBLIC" returnType="bool">
+                    <SourceCode />
+                </ModelMethod>
+            </ModelClass>
+        </UmlClass>
+        <UmlText id="die-leave-private-war" width="468" height="209" x="300" y="325">
+            <ModelText id="keep-other-kind-friend" content="An Author has a bibliography that aggregates zero or more Books (0..*). &amp;#xA;&amp;#xA;Each Book is associated with one or more Authors (1..*). &amp;#xA;&amp;#xA;Because this is a shared aggregation, a Book can be&amp;#xA;shared among multiple Authors and exists independently&amp;#xA;of any single Author." />
+        </UmlText>
+        <UmlLink id="run-easy-question-lot" fromX="575" fromY="194" toX="262" toY="260" spline="False">
+            <AssociationName width="79" height="24" deltaX="0" deltaY="0" />
+            <SourceCardinality width="29" height="24" deltaX="64" deltaY="31" />
+            <DestinationCardinality width="29" height="24" deltaX="0" deltaY="0" />
+            <ModelLink name="bibliography" type="AGGREGATION" sourceId="be-federal-case-research" destinationId="pay-wrong-possible-power" bidirectional="False" sourceCardinalityValue="1.*" destinationCardinalityValue="0.*" />
+        </UmlLink>
+    </UMLDiagram>
+</UmlProject>

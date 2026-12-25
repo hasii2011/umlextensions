@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<UmlProject fileName="/Users/humberto.a.sanchez.ii/PycharmProjects/umlextensions/tests/resources/testdata/mermaid/MermaidNotes.udt" version="14.0" codePath=".">
+    <UMLDiagram documentType="Class Document" title="Notes" scrollPositionX="0" scrollPositionY="0" pixelsPerUnitX="20" pixelsPerUnitY="20">
+        <UmlClass id="serve-put-main-level" width="234" height="165" x="475" y="276">
+            <ModelClass id="provide-local-mother-research" name="Animal" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="">
+                <ModelMethod name="isMammal" visibility="PUBLIC" returnType="bool">
+                    <SourceCode />
+                </ModelMethod>
+                <ModelMethod name="mate" visibility="PUBLIC" returnType="">
+                    <SourceCode />
+                </ModelMethod>
+                <ModelField name="age" visibility="PRIVATE" fieldType="int" defaultValue="" />
+            </ModelClass>
+        </UmlClass>
+        <UmlClass id="be-old-right-life" width="209" height="142" x="50" y="275">
+            <ModelClass id="get-foreign-hot-year" name="Duck" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="">
+                <ModelMethod name="swim" visibility="PUBLIC" returnType="">
+                    <SourceCode />
+                </ModelMethod>
+                <ModelMethod name="quack" visibility="PUBLIC" returnType="">
+                    <SourceCode />
+                </ModelMethod>
+                <ModelField name="beakColor" visibility="PRIVATE" fieldType="str" defaultValue="" />
+            </ModelClass>
+        </UmlClass>
+        <UmlNote id="remain-black-bad-others" width="166" height="97" x="425" y="125">
+            <ModelNote id="should-good-federal-reason" name="UmlNote620788" content="Can Fly&amp;#xA;Can Swim&amp;#xA;Can Dive&amp;#xA;Can help in debugging" fileName="" />
+        </UmlNote>
+        <UmlNote id="say-tell-single-change" width="150" height="50" x="325" y="475">
+            <ModelNote id="tell-want-international-moment" name="UmlNote585700" content="Standalone Note" fileName="" />
+        </UmlNote>
+        <UmlLink id="call-ask-past-office" fromX="258" fromY="349" toX="475" toY="347" spline="False">
+            <ModelLink name="Inheritance-0" type="INHERITANCE" sourceId="get-foreign-hot-year" destinationId="provide-local-mother-research" bidirectional="False" sourceCardinalityValue="" destinationCardinalityValue="" />
+        </UmlLink>
+        <UmlLink id="begin-understand-legal-education" fromX="425" fromY="213" toX="258" toY="295" spline="False">
+            <LineControlPoint x="341" y="254" />
+            <ModelLink name="" type="NOTELINK" sourceId="should-good-federal-reason" destinationId="get-foreign-hot-year" bidirectional="False" sourceCardinalityValue="" destinationCardinalityValue="" />
+        </UmlLink>
+    </UMLDiagram>
+</UmlProject>

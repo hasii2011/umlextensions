@@ -408,7 +408,7 @@ class Sugiyama:
             # Get external node that has most connections to internalNodes
             extNode: RealSugiyamaNode = mostConnection(externalNodes)
 
-            self.logger.info(f'extNode.name: `{extNode.name}`')
+            self.logger.debug(f'extNode.name: `{extNode.name}`')
             # Evaluate best level and index for the node
             (level, index) = bestPos(extNode, internalNodes)
 
@@ -632,7 +632,7 @@ class Sugiyama:
                         if self._preferences.sugiyamaStepByStep is True:
                             SugiyamaGlobals.waitKey(self._extensionsFacade, msg)
                         else:
-                            self.logger.info(msg)
+                            self.logger.debug(msg)
 
     def _routeLinks(self):
         """

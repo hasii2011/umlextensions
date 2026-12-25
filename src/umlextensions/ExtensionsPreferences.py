@@ -16,6 +16,7 @@ from umlshapes.types.UmlColor import UmlColor
 from umlshapes.types.UmlFontFamily import UmlFontFamily
 from umlshapes.types.UmlPosition import UmlPosition
 
+from umlextensions.output.mermaid.MermaidDirection import MermaidDirection
 from umlextensions.tools.diagramarranger.ArrangerType import ArrangerType
 from umlextensions.input.python.InitialShapePosition import InitialShapePosition
 from codeallybasic.Dimensions import Dimensions
@@ -44,6 +45,8 @@ MAX_ITERATION_STEP_SIZE: float = 0.9
 
 DEFAULT_ARRANGER: ArrangerType = ArrangerType.SPRING
 
+DEFAULT_MERMAID_DIRECTION: str = MermaidDirection.LeftToRight.value
+
 DEFAULT_TIP_TITLE_TEXT_COLOR: str = UmlColor.BLACK.value
 DEFAULT_TIP_TEXT_COLOR:       str = UmlColor.BLACK.value
 DEFAULT_BALLOON_COLOR:        str = UmlColor.LIGHT_YELLOW.value
@@ -55,6 +58,7 @@ SECTION_EXTENSIONS: ValueDescriptions = ValueDescriptions(
         KeyName('defaultGMLFilename'):      ValueDescription(defaultValue='GmlDump.gml'),
         KeyName('orthogonalLayoutSize'):    ValueDescription(defaultValue=DEFAULT_ORTHOGONAL_LAYOUT_SIZE_STR,     deserializer=Dimensions.deSerialize),
         KeyName('orthogonalLayoutTopLeft'): ValueDescription(defaultValue=DEFAULT_ORTHOGONAL_LAYOUT_TOP_LEFT_STR, deserializer=UmlPosition.deSerialize),
+        KeyName('mermaidLayoutDirection'):  ValueDescription(defaultValue=DEFAULT_MERMAID_DIRECTION,              deserializer=MermaidDirection),
     }
 )
 

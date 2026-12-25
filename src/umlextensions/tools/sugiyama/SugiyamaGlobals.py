@@ -54,7 +54,7 @@ class SugiyamaGlobals:
         if l is None or r is None:
             return 0
         else:
-            SugiyamaGlobals.clsLogger.info(f' l.index: {l.index}  r.index: {r.index}')
+            SugiyamaGlobals.clsLogger.debug(f' l.index: {l.index}  r.index: {r.index}')
             return cmp(l.index, r.index)
 
     @staticmethod

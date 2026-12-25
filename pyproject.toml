@@ -71,3 +71,32 @@ version = {attr = 'umlextensions.__version__'}
 [project.scripts]
 
 pyfabricate = "umlextensions.MainClass:commandHandler"
+
+
+[tool.mypy]
+python_version = "3.13"
+pretty = true
+warn_unused_ignores = true
+implicit_optional = true
+strict_equality = true
+warn_redundant_casts = true
+check_untyped_defs = true
+plugins = ["mypypluginsally.SizedControlsPlugin"]
+
+[[tool.mypy.overrides]]
+module = [
+    "wx.*",
+    "antlr4.*",
+    "stackprinter.*",
+    "HtmlTestRunner.*",
+    "orthogonal.*",
+    "networkx.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "umlextensions.input.python.pythonpegparser.*",
+    "tests.resources.testclasses.*",
+]
+ignore_errors = true

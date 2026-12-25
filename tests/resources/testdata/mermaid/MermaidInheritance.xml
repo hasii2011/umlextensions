@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<UmlProject fileName="/Users/humberto.a.sanchez.ii/PycharmProjects/umlextensions/tests/resources/testdata/mermaid/MermaidInheritance.udt" version="14.0" codePath=".">
+    <UMLDiagram documentType="Class Document" title="Inheritance" scrollPositionX="0" scrollPositionY="0" pixelsPerUnitX="20" pixelsPerUnitY="20">
+        <UmlClass id="serve-put-main-level" width="209" height="102" x="200" y="125">
+            <ModelClass id="provide-local-mother-research" name="Animal" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="">
+                <ModelMethod name="isAnimal" visibility="PUBLIC" returnType="bool">
+                    <SourceCode />
+                </ModelMethod>
+            </ModelClass>
+        </UmlClass>
+        <UmlClass id="be-old-right-life" width="194" height="121" x="325" y="450">
+            <ModelClass id="get-foreign-hot-year" name="Duck" stereotype="noStereotype" displayMethods="True" displayParameters="Unspecified" displayConstructor="Unspecified" displayDunderMethods="Unspecified" displayFields="True" displayStereotype="True" fileName="" description="">
+                <ModelMethod name="swim" visibility="PUBLIC" returnType="">
+                    <SourceCode />
+                </ModelMethod>
+                <ModelMethod name="quack" visibility="PUBLIC" returnType="">
+                    <SourceCode />
+                </ModelMethod>
+            </ModelClass>
+        </UmlClass>
+        <UmlLink id="call-ask-past-office" fromX="401" fromY="450" toX="322" toY="227" spline="False">
+            <ModelLink name="Inheritance-0" type="INHERITANCE" sourceId="get-foreign-hot-year" destinationId="provide-local-mother-research" bidirectional="False" sourceCardinalityValue="" destinationCardinalityValue="" />
+        </UmlLink>
+    </UMLDiagram>
+</UmlProject>
