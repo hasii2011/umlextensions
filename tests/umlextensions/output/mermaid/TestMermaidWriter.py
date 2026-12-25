@@ -156,16 +156,16 @@ class TestMermaidWriter(ProjectTestBase):
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Simple Composition failed')
 
-    # def testSimpleRealization(self):
-    #     baseFileName:  str           = f'{REALIZATION}{SUFFIX_MARKDOWN}'
-    #     fqFileName:    str           = self.constructGeneratedName(baseFileName=baseFileName)
-    #     mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
-    #
-    #     oglObjects: UmlShapes = self._getTestObjects(baseXmlFileName=f'{REALIZATION}{SUFFIX_XML}', documentTitle='Realization')
-    #     mermaidWriter.translate(oglObjects=oglObjects)
-    #
-    #     status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
-    #     self.assertEqual(0, status, 'Simple Realization failed')
+    def testSimpleRealization(self):
+        baseFileName:  str           = f'{REALIZATION}{SUFFIX_MARKDOWN}'
+        fqFileName:    str           = self.constructGeneratedName(baseFileName=baseFileName)
+        mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
+
+        oglObjects: UmlShapes = self._getTestObjects(baseXmlFileName=f'{REALIZATION}{SUFFIX_XML}', documentTitle='Realization')
+        mermaidWriter.translate(oglObjects=oglObjects)
+
+        status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
+        self.assertEqual(0, status, 'Simple Realization failed')
 
     # def testBasicAssociation(self):
     #     baseFileName:  str           = f'{BASIC_ASSOCIATION}{SUFFIX_MARKDOWN}'

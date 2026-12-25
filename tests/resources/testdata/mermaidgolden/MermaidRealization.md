@@ -4,7 +4,8 @@ classDiagram
     %% Links follow
     DiagramElement ..|> IResizable
     class IResizable { 
-        + setSize()
+        <<interface>>
+        + setSize(size)
         +int getMinimumSize()
     }
     class DiagramElement { 

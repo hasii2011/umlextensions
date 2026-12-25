@@ -56,7 +56,7 @@ jobs:
 
       - name: Run Type Checks (mypy)
         run: |
-          mypy --config-file .mypi.ini src
+          mypy --config-file .mypy.ini src
 
       - name: Run Unittest Suite
         env:
