@@ -1,10 +1,10 @@
 ```mermaid
 classDiagram
-    direction RL
+    direction LR
     %% Links follow
     AssociationClass  --  AssociatedClass : I Like You
-    class AssociationClass { 
-    }
     class AssociatedClass { 
+    }
+    class AssociationClass { 
     }
 ```

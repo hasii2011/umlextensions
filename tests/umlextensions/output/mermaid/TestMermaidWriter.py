@@ -167,17 +167,24 @@ class TestMermaidWriter(ProjectTestBase):
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Simple Realization failed')
 
-    # def testBasicAssociation(self):
-    #     baseFileName:  str           = f'{BASIC_ASSOCIATION}{SUFFIX_MARKDOWN}'
-    #
-    #     fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
-    #     mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
-    #
-    #     oglObjects: UmlShapes = self._getTestObjects(baseXmlFileName=f'{BASIC_ASSOCIATION}{SUFFIX_XML}', documentTitle='Association')
-    #     mermaidWriter.translate(oglObjects=oglObjects)
-    #
-    #     status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
-    #     self.assertEqual(0, status, 'Basic Association failed')
+    def testBasicAssociation(self):
+        """
+        Make Basic Association have a more intuitive aka natural layout
+        """
+
+        pluginPreferences: ExtensionsPreferences = ExtensionsPreferences()
+
+        pluginPreferences.mermaidLayoutDirection = MermaidDirection.LeftToRight
+        baseFileName:  str           = f'{BASIC_ASSOCIATION}{SUFFIX_MARKDOWN}'
+
+        fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
+        mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
+
+        oglObjects: UmlShapes = self._getTestObjects(baseXmlFileName=f'{BASIC_ASSOCIATION}{SUFFIX_XML}', documentTitle='Association')
+        mermaidWriter.translate(oglObjects=oglObjects)
+
+        status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
+        self.assertEqual(0, status, 'Basic Association failed')
 
     def testNotes(self):
         baseFileName:  str           = f'{NOTES}{SUFFIX_MARKDOWN}'
