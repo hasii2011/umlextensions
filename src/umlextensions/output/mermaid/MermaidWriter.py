@@ -31,8 +31,9 @@ from umlmodel.Text import Text
 
 from umlmodel.enumerations.Stereotype import Stereotype
 from umlmodel.enumerations.Visibility import Visibility
+from umlshapes.ShapeTypes import UmlLinkGenre
+from umlshapes.ShapeTypes import UmlShapeGenre
 
-from umlshapes.ShapeTypes import UmlShapes
 from umlshapes.links.UmlAggregation import UmlAggregation
 from umlshapes.links.UmlAssociation import UmlAssociation
 from umlshapes.links.UmlComposition import UmlComposition
@@ -68,6 +69,12 @@ class MermaidArrow(Enum):
 
 
 LinkedNoteIds = NewType('LinkedNoteIds', Set[str])
+#
+# TODO: https://github.com/hasii2011/umlshapes/issues/150
+# Will not need this when the above is fixed
+#
+ExtendedUmlShapes = NewType('ExtendedUmlShapes', List[UmlShapeGenre | UmlLinkGenre | UmlLollipopInterface])
+# ExtendedUmlShapes: TypeAlias = List[UmlShapeGenre | UmlLinkGenre | UmlLollipopInterface]
 
 
 class MermaidWriter:
@@ -88,7 +95,7 @@ class MermaidWriter:
 
         self._writeCredits(writeCredits=writeCredits)
 
-    def translate(self, oglObjects: UmlShapes):
+    def translate(self, oglObjects: ExtendedUmlShapes):
 
         mermaidString: str              = f'```mermaid{eol}'
         direction:     MermaidDirection = self._preferences.mermaidLayoutDirection
@@ -115,6 +122,8 @@ class MermaidWriter:
                     generatedString = self._mermaidStandaloneNoteStanza(oglText)
                     mermaidString += f'{generatedString}'
                 case UmlLink():
+                    pass
+                case UmlLollipopInterface():
                     pass
                 case _:
                     self.logger.warning(f'Unsupported Ogl element: {oglObject}')
@@ -182,7 +191,7 @@ class MermaidWriter:
         )
         return generatedString
 
-    def _getLinkedNoteIds(self, oglObjects: UmlShapes) -> LinkedNoteIds:
+    def _getLinkedNoteIds(self, oglObjects: ExtendedUmlShapes) -> LinkedNoteIds:
         """
         Collects the model IDs of notes referenced by a UmlNoteLink.
 
@@ -210,7 +219,7 @@ class MermaidWriter:
 
         return linkedNoteIds
 
-    def _generateLinksStanza(self, oglObjects: UmlShapes) -> str:
+    def _generateLinksStanza(self, oglObjects: ExtendedUmlShapes) -> str:
         """
         Make a pass through creating links
         Args:

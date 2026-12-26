@@ -2,21 +2,21 @@
 classDiagram
     direction RL
     %% Links follow
+    IWest ()-- NameA 
     IEast ()-- NameB 
     INorth ()-- NorthLollipopClass 
     ISouth ()-- SouthLollipopClass 
-    IWest ()-- NameA 
     IVeryLongWestInterface ()-- LongLollipopClass 
     IClassInterface ()-- ClassName1 
+    class NameA { 
+        - field
+        + method()
+    }
     class NameB { 
-        - field1
-        + MethodName()
+        - field
+        + method()
     }
     class NorthLollipopClass { 
-        + field
-        # method()
-    }
-    class NameA { 
         - field
         + method()
     }
@@ -25,8 +25,8 @@ classDiagram
         + method()
     }
     class LongLollipopClass { 
-        + field
-        - method()
+        - field
+        + method()
     }
     class ClassName1 { 
     }
