@@ -101,9 +101,9 @@ class TestMermaidWriter(ProjectTestBase):
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{SIMPLE}{SUFFIX_XML}', documentTitle='SimpleDiagram')
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{SIMPLE}{SUFFIX_XML}', documentTitle='SimpleDiagram')
 
-        mermaidWriter.translate(oglObjects=oglObjects)
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
 
@@ -114,9 +114,9 @@ class TestMermaidWriter(ProjectTestBase):
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{FIELDS}{SUFFIX_XML}', documentTitle='Fields')
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{FIELDS}{SUFFIX_XML}', documentTitle='Fields')
 
-        mermaidWriter.translate(oglObjects=oglObjects)
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Mermaid field generation failed')
@@ -127,43 +127,46 @@ class TestMermaidWriter(ProjectTestBase):
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{INHERITANCE}{SUFFIX_XML}', documentTitle='Inheritance')
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{INHERITANCE}{SUFFIX_XML}', documentTitle='Inheritance')
 
-        mermaidWriter.translate(oglObjects=oglObjects)
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Simple Inheritance failed')
 
     def testSimpleAggregation(self):
+
         baseFileName:  str           = f'{AGGREGATION}{SUFFIX_MARKDOWN}'
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{AGGREGATION}{SUFFIX_XML}', documentTitle='Aggregation')
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{AGGREGATION}{SUFFIX_XML}', documentTitle='Aggregation')
 
-        mermaidWriter.translate(oglObjects=oglObjects)
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Simple Aggregation failed')
 
     def testSimpleComposition(self):
+
         baseFileName:  str           = f'{COMPOSITION}{SUFFIX_MARKDOWN}'
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{COMPOSITION}{SUFFIX_XML}', documentTitle='Composition')
-        mermaidWriter.translate(oglObjects=oglObjects)
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{COMPOSITION}{SUFFIX_XML}', documentTitle='Composition')
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Simple Composition failed')
 
     def testSimpleRealization(self):
+
         baseFileName:  str           = f'{REALIZATION}{SUFFIX_MARKDOWN}'
         fqFileName:    str           = self.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{REALIZATION}{SUFFIX_XML}', documentTitle='Realization')
-        mermaidWriter.translate(oglObjects=oglObjects)
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{REALIZATION}{SUFFIX_XML}', documentTitle='Realization')
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Simple Realization failed')
@@ -181,32 +184,32 @@ class TestMermaidWriter(ProjectTestBase):
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{BASIC_ASSOCIATION}{SUFFIX_XML}', documentTitle='Association')
-        mermaidWriter.translate(oglObjects=oglObjects)
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{BASIC_ASSOCIATION}{SUFFIX_XML}', documentTitle='Association')
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Basic Association failed')
 
     def testNotes(self):
-        baseFileName:  str           = f'{NOTES}{SUFFIX_MARKDOWN}'
 
+        baseFileName:  str           = f'{NOTES}{SUFFIX_MARKDOWN}'
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{NOTES}{SUFFIX_XML}', documentTitle='Notes')
-        mermaidWriter.translate(oglObjects=oglObjects)
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{NOTES}{SUFFIX_XML}', documentTitle='Notes')
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Note Generation failed')
 
     def testLollipopInterfaces(self):
-        baseFileName:  str           = f'{LOLLIPOPS}{SUFFIX_MARKDOWN}'
 
+        baseFileName:  str           = f'{LOLLIPOPS}{SUFFIX_MARKDOWN}'
         fqFileName:    str           = ProjectTestBase.constructGeneratedName(baseFileName=baseFileName)
         mermaidWriter: MermaidWriter = MermaidWriter(Path(fqFileName), writeCredits=False)
 
-        oglObjects: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{LOLLIPOPS}{SUFFIX_XML}', documentTitle='SampleIFace')
-        mermaidWriter.translate(oglObjects=oglObjects)
+        umlShapes: ExtendedUmlShapes = self._getTestUmlShapes(baseXmlFileName=f'{LOLLIPOPS}{SUFFIX_XML}', documentTitle='SampleIFace')
+        mermaidWriter.translate(umlShapes=umlShapes)
 
         status: int = ProjectTestBase.runDiff(goldenPackageName=GOLDEN_MERMAID_PACKAGE_NAME, baseFileName=baseFileName)
         self.assertEqual(0, status, 'Lollipop Interface Generation failed')

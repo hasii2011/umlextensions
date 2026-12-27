@@ -15,6 +15,7 @@ from datetime import datetime
 
 from pathlib import Path
 
+from umlmodel.Method import Methods
 from umlmodel.ReturnType import ReturnType
 from umlmodel.Field import Field
 from umlmodel.Field import Fields
@@ -31,21 +32,22 @@ from umlmodel.Text import Text
 
 from umlmodel.enumerations.Stereotype import Stereotype
 from umlmodel.enumerations.Visibility import Visibility
+
 from umlshapes.ShapeTypes import UmlLinkGenre
 from umlshapes.ShapeTypes import UmlShapeGenre
 
+from umlshapes.links.UmlLink import UmlLink
+from umlshapes.links.UmlNoteLink import UmlNoteLink
+from umlshapes.links.UmlInterface import UmlInterface
 from umlshapes.links.UmlAggregation import UmlAggregation
 from umlshapes.links.UmlAssociation import UmlAssociation
 from umlshapes.links.UmlComposition import UmlComposition
 from umlshapes.links.UmlInheritance import UmlInheritance
-from umlshapes.links.UmlInterface import UmlInterface
-from umlshapes.links.UmlLink import UmlLink
-
 from umlshapes.links.UmlLollipopInterface import UmlLollipopInterface
-from umlshapes.links.UmlNoteLink import UmlNoteLink
-from umlshapes.shapes.UmlClass import UmlClass
+
 from umlshapes.shapes.UmlNote import UmlNote
 from umlshapes.shapes.UmlText import UmlText
+from umlshapes.shapes.UmlClass import UmlClass
 
 from umlextensions.ExtensionsPreferences import ExtensionsPreferences
 from umlextensions.output.mermaid.MermaidDirection import MermaidDirection
@@ -74,7 +76,6 @@ LinkedNoteIds = NewType('LinkedNoteIds', Set[str])
 # Will not need this when the above is fixed
 #
 ExtendedUmlShapes = NewType('ExtendedUmlShapes', List[UmlShapeGenre | UmlLinkGenre | UmlLollipopInterface])
-# ExtendedUmlShapes: TypeAlias = List[UmlShapeGenre | UmlLinkGenre | UmlLollipopInterface]
 
 
 class MermaidWriter:
@@ -95,18 +96,18 @@ class MermaidWriter:
 
         self._writeCredits(writeCredits=writeCredits)
 
-    def translate(self, oglObjects: ExtendedUmlShapes):
+    def translate(self, umlShapes: ExtendedUmlShapes):
 
         mermaidString: str              = f'```mermaid{eol}'
         direction:     MermaidDirection = self._preferences.mermaidLayoutDirection
         mermaidString = f'{mermaidString}classDiagram{eol}{indent1}{direction.value}{eol}'
 
-        linkedNoteIds: LinkedNoteIds = self._getLinkedNoteIds(oglObjects=oglObjects)
-        linksStanza:   str           = self._generateLinksStanza(oglObjects=oglObjects)
+        linkedNoteIds: LinkedNoteIds = self._getLinkedNoteIds(umlShapes=umlShapes)
+        linksStanza:   str           = self._generateLinksStanza(umlShapes=umlShapes)
 
         mermaidString = f'{mermaidString}{linksStanza}'
 
-        for oglObject in oglObjects:
+        for oglObject in umlShapes:
             match oglObject:
                 case UmlClass():
                     oglClass:  UmlClass  = oglObject
@@ -132,16 +133,16 @@ class MermaidWriter:
         with self._fqFileName.open(mode='a') as fd:
             fd.write(f'{mermaidString}')
 
-    def _mermaidStandaloneNoteStanza(self, oglText: UmlText) -> str:
+    def _mermaidStandaloneNoteStanza(self, umlText: UmlText) -> str:
 
-        pyutText: Text = oglText.modelText
+        pyutText: Text = umlText.modelText
         generatedString: str = (
             f'{indent1}note "{pyutText.content}"{eol}'
         )
 
         return generatedString
 
-    def _generateStandaloneNoteStanza(self, oglNote: UmlNote) -> str:
+    def _generateStandaloneNoteStanza(self, umlNote: UmlNote) -> str:
         """
         Generates a Mermaid standalone note stanza for an unlinked UmlNote.
         Only notes whose model ID is not in linkedNoteIds should be passed here,
@@ -149,12 +150,12 @@ class MermaidWriter:
         `note for <Class> "..."` in _generateLinksStanza.
 
         Args:
-            oglNote: The unlinked UmlNote shape to emit
+            umlNote: The unlinked UmlNote shape to emit
 
         Returns: Mermaid standalone note string
         """
 
-        pyutNote: Note = oglNote.modelNote
+        pyutNote: Note = umlNote.modelNote
         generatedString: str = (
             f'{indent1}note "{pyutNote.content}"{eol}'
         )
@@ -172,10 +173,10 @@ class MermaidWriter:
         from umlmodel.Class import Class
         pyutClass: Class = umlClass.modelClass
 
-        fields:         Fields       = pyutClass.fields
-        fieldsRefrain:  str          = self._generateFieldsRefrain(fields)
-        methods:        List[Method] = pyutClass.methods
-        methodsStr:     str          = self._generateMethods(methods)
+        fields:         Fields  = pyutClass.fields
+        fieldsRefrain:  str     = self._generateFieldsRefrain(fields)
+        methods:        Methods = pyutClass.methods
+        methodsStr:     str     = self._generateMethods(methods)
 
         if pyutClass.stereotype == Stereotype.NO_STEREOTYPE:
             stereotypeRefrain: str = ''
@@ -191,23 +192,23 @@ class MermaidWriter:
         )
         return generatedString
 
-    def _getLinkedNoteIds(self, oglObjects: ExtendedUmlShapes) -> LinkedNoteIds:
+    def _getLinkedNoteIds(self, umlShapes: ExtendedUmlShapes) -> LinkedNoteIds:
         """
         Collects the model IDs of notes referenced by a UmlNoteLink.
 
         Because linked and standalone notes are both UmlNote instances in
-        oglObjects, translate uses this set to skip notes that were already
+        umlShapes, translate uses this set to skip notes that were already
         emitted as `note for <Class> "..."` so they are not duplicated as
         standalone notes.
 
         Args:
-            oglObjects: All UML shapes and links to inspect
+            umlShapes: All UML shapes and links to inspect
 
         Returns: Set of model IDs for notes attached via a UmlNoteLink
         """
         linkedNoteIds: LinkedNoteIds = LinkedNoteIds(set())
 
-        for oglObject in oglObjects:
+        for oglObject in umlShapes:
             match oglObject:
                 case UmlNoteLink():
                     pyutLink: Link       = oglObject.modelLink
@@ -219,28 +220,28 @@ class MermaidWriter:
 
         return linkedNoteIds
 
-    def _generateLinksStanza(self, oglObjects: ExtendedUmlShapes) -> str:
+    def _generateLinksStanza(self, umlShapes: ExtendedUmlShapes) -> str:
         """
         Make a pass through creating links
         Args:
-            oglObjects:
+            umlShapes:
 
         Returns:
 
         """
         linksStanza: str = f'{indent1}%% Links follow{eol}'
 
-        for oglObject in oglObjects:
+        for oglObject in umlShapes:
             linkRefrain: str = ''
             match oglObject:
                 case UmlInheritance():
-                    linkRefrain = self._getInheritanceLinkRefrain(oglLink=oglObject)
+                    linkRefrain = self._getInheritanceLinkRefrain(umlLink=oglObject)
                 case UmlAggregation():
                     oglAggregation: UmlAggregation =  oglObject
-                    linkRefrain = self._getAssociationLinkRefrain(oglAssociation=oglAggregation, arrowType=MermaidArrow.AGGREGATION_LINK)
+                    linkRefrain = self._getAssociationLinkRefrain(umlAssociation=oglAggregation, arrowType=MermaidArrow.AGGREGATION_LINK)
                 case UmlComposition():
                     oglComposition: UmlComposition = oglObject
-                    linkRefrain = self._getAssociationLinkRefrain(oglAssociation=oglComposition, arrowType=MermaidArrow.COMPOSITION_LINK)
+                    linkRefrain = self._getAssociationLinkRefrain(umlAssociation=oglComposition, arrowType=MermaidArrow.COMPOSITION_LINK)
                 case UmlInterface():
                     oglInterface: UmlInterface = oglObject
                     linkRefrain = self._getRealizationLinkRefrain(oglInterface)
@@ -249,7 +250,7 @@ class MermaidWriter:
                     linkRefrain = self._getNoteLinkRefrain(oglNoteLink)
                 case UmlAssociation():      # Most general needs to be last
                     oglAssociation: UmlAssociation = oglObject
-                    linkRefrain = self._getAssociationLinkRefrain(oglAssociation=oglAssociation, arrowType=MermaidArrow.ASSOCIATION_LINK)
+                    linkRefrain = self._getAssociationLinkRefrain(umlAssociation=oglAssociation, arrowType=MermaidArrow.ASSOCIATION_LINK)
                 case UmlLollipopInterface():
                     oglInterface2: UmlLollipopInterface = oglObject
                     linkRefrain = self._generateLollipopRefrain(oglInterface2)
@@ -259,7 +260,7 @@ class MermaidWriter:
 
         return linksStanza
 
-    def _getInheritanceLinkRefrain(self, oglLink: UmlLink) -> str:
+    def _getInheritanceLinkRefrain(self, umlLink: UmlLink) -> str:
         """
         Produces strings of the form:
 
@@ -268,11 +269,11 @@ class MermaidWriter:
         Where Animal is the parent class and Duck is the subclass
 
         Args:
-            oglLink:  The inheritance link
+            umlLink:  The inheritance link
 
         Returns:  Mermaid string for inheritance
         """
-        pyutLink: Link = oglLink.modelLink
+        pyutLink: Link = umlLink.modelLink
 
         subClassName:  str = pyutLink.source.name
         baseClassName: str = pyutLink.destination.name
@@ -284,8 +285,8 @@ class MermaidWriter:
 
         return linkRefrain
 
-    def _getRealizationLinkRefrain(self, oglInterface: UmlInterface) -> str:
-        pyutLink: Link = oglInterface.modelLink
+    def _getRealizationLinkRefrain(self, umlInterface: UmlInterface) -> str:
+        pyutLink: Link = umlInterface.modelLink
         interfaceName:   str = pyutLink.source.name
         implementorName: str = pyutLink.destination.name
         linkRefrain: str = (
@@ -294,7 +295,7 @@ class MermaidWriter:
 
         return linkRefrain
 
-    def _getAssociationLinkRefrain(self, oglAssociation: UmlAssociation, arrowType: MermaidArrow) -> str:
+    def _getAssociationLinkRefrain(self, umlAssociation: UmlAssociation, arrowType: MermaidArrow) -> str:
         """
         For Composition and Aggregation the diamond is on the source side
         Produces refrains of the form:
@@ -311,31 +312,31 @@ class MermaidWriter:
         Where Author aggregates Books
 
         Args:
-            oglAssociation:
+            umlAssociation:
             arrowType:
 
         Returns:
         """
-        pyutLink:        Link = oglAssociation.modelLink
-        sourceName:      str  = pyutLink.source.name
-        destinationName: str  = pyutLink.destination.name
-        self.logger.info(f'{oglAssociation} {sourceName=} {destinationName=}')
+        modelLink:       Link = umlAssociation.modelLink
+        sourceName:      str  = modelLink.source.name
+        destinationName: str  = modelLink.destination.name
+        self.logger.info(f'{umlAssociation} {sourceName=} {destinationName=}')
 
-        sourceCardinality, destinationCardinality = self._getCardinalityStrings(pyutLink)
+        sourceCardinality, destinationCardinality = self._getCardinalityStrings(modelLink)
         linkRefrain: str = (
-            f'{indent1}{sourceName} {sourceCardinality} {arrowType.value} {destinationCardinality} {destinationName} : {pyutLink.name}{eol}'
+            f'{indent1}{sourceName} {sourceCardinality} {arrowType.value} {destinationCardinality} {destinationName} : {modelLink.name}{eol}'
         )
         return linkRefrain
 
-    def _getNoteLinkRefrain(self, oglNoteLink: UmlNoteLink) -> str:
+    def _getNoteLinkRefrain(self, umlNoteLink: UmlNoteLink) -> str:
         """
 
         Args:
-            oglNoteLink: The note link
+            umlNoteLink: The note link
 
         Returns:  Mermaid string for a note link
         """
-        pyutLink:   Link        = oglNoteLink.modelLink
+        pyutLink:   Link        = umlNoteLink.modelLink
         destObject: LinkDestination = pyutLink.destination
         pyutNote:   LinkSource      = pyutLink.source
 
@@ -346,16 +347,16 @@ class MermaidWriter:
         )
         return linkRefrain
 
-    def _generateLollipopRefrain(self, oglInterface2: UmlLollipopInterface) -> str:
+    def _generateLollipopRefrain(self, umlLollipopInterface: UmlLollipopInterface) -> str:
         """
         Interface1 ()-- Interface1Impl
         Args:
-            oglInterface2:
+            umlLollipopInterface:
 
         Returns:
         """
 
-        pyutInterface: Interface = oglInterface2.modelInterface
+        pyutInterface: Interface = umlLollipopInterface.modelInterface
         implementors:  Implementors = pyutInterface.implementors
 
         linkRefrain: str = ''
@@ -365,24 +366,24 @@ class MermaidWriter:
 
         return linkRefrain
 
-    def _getCardinalityStrings(self, pyutLink) -> Tuple[str, str]:
+    def _getCardinalityStrings(self, modelLink: Link) -> Tuple[str, str]:
         """
 
         Args:
-            pyutLink:
+            modelLink:
 
         Returns: A tuple of source, destination cardinality strings
 
         """
-        if pyutLink.sourceCardinality == '':
+        if modelLink.sourceCardinality == '':
             sourceCardinality: str = ''
         else:
-            sourceCardinality = f'"{pyutLink.sourceCardinality}"'
+            sourceCardinality = f'"{modelLink.sourceCardinality}"'
 
-        if pyutLink.destinationCardinality == '':
+        if modelLink.destinationCardinality == '':
             destinationCardinality: str = ''
         else:
-            destinationCardinality = f'"{pyutLink.destinationCardinality}"'
+            destinationCardinality = f'"{modelLink.destinationCardinality}"'
 
         return sourceCardinality, destinationCardinality
 
@@ -399,7 +400,7 @@ class MermaidWriter:
             fieldsRefrain += fieldString
         return fieldsRefrain
 
-    def _generateMethods(self, methods: List[Method]) -> str:
+    def _generateMethods(self, methods: Methods) -> str:
 
         retString: str = f''
 
@@ -418,10 +419,10 @@ class MermaidWriter:
             retString += methodString
         return retString
 
-    def _generateParameters(self, pyutMethod: Method) -> str:
+    def _generateParameters(self, modelMethod: Method) -> str:
         retString: str = ''
 
-        for parameter in pyutMethod.parameters:
+        for parameter in modelMethod.parameters:
             pyutParameter: Parameter = parameter
             parameterString: str = (
                 f'{pyutParameter.name}, '
