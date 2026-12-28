@@ -136,8 +136,9 @@ class MermaidWriter:
     def _mermaidStandaloneNoteStanza(self, umlText: UmlText) -> str:
 
         pyutText: Text = umlText.modelText
+        escapedContent: str = self._escapeNoteContent(pyutText.content)
         generatedString: str = (
-            f'{indent1}note "{pyutText.content}"{eol}'
+            f'{indent1}note "{escapedContent}"{eol}'
         )
 
         return generatedString
@@ -156,11 +157,24 @@ class MermaidWriter:
         """
 
         pyutNote: Note = umlNote.modelNote
+        escapedContent: str = self._escapeNoteContent(pyutNote.content)
         generatedString: str = (
-            f'{indent1}note "{pyutNote.content}"{eol}'
+            f'{indent1}note "{escapedContent}"{eol}'
         )
 
         return generatedString
+
+    def _escapeNoteContent(self, content: str) -> str:
+        """
+        Escapes double quotes in note text using Mermaid's entity code so
+        note syntax parses cleanly.
+
+        Args:
+            content: Raw note text from the UML model
+
+        Returns: Note text with double quotes escaped
+        """
+        return content.replace('"', '#quot;')
 
     def _generateClassStanza(self, umlClass: UmlClass) -> str:
         """
@@ -185,8 +199,8 @@ class MermaidWriter:
 
         generatedString: str = (
             f'{indent1}class {pyutClass.name} {{ {eol}'
-            f'{fieldsRefrain}'
             f'{stereotypeRefrain}'
+            f'{fieldsRefrain}'
             f'{methodsStr}'
             f'{indent1}}}{eol}'
         )
@@ -323,9 +337,19 @@ class MermaidWriter:
         self.logger.info(f'{umlAssociation} {sourceName=} {destinationName=}')
 
         sourceCardinality, destinationCardinality = self._getCardinalityStrings(modelLink)
-        linkRefrain: str = (
-            f'{indent1}{sourceName} {sourceCardinality} {arrowType.value} {destinationCardinality} {destinationName} : {modelLink.name}{eol}'
-        )
+        linkParts: List[str] = [sourceName]
+        if sourceCardinality != '':
+            linkParts.append(sourceCardinality)
+        linkParts.append(arrowType.value)
+        if destinationCardinality != '':
+            linkParts.append(destinationCardinality)
+        linkParts.append(destinationName)
+
+        space: str = ' '
+        linkRefrain: str = f'{indent1}{space.join(linkParts)}'
+        if modelLink.name != '':
+            linkRefrain = f'{linkRefrain} : {modelLink.name}'
+        linkRefrain = f'{linkRefrain}{eol}'
         return linkRefrain
 
     def _getNoteLinkRefrain(self, umlNoteLink: UmlNoteLink) -> str:
@@ -342,8 +366,9 @@ class MermaidWriter:
 
         assert isinstance(pyutNote, Note), 'Diagram error;  Source must be the note'
 
+        escapedContent: str = self._escapeNoteContent(pyutNote.content)
         linkRefrain: str = (
-            f'{indent1}note for {destObject.name} "{pyutNote.content}"{eol}'
+            f'{indent1}note for {destObject.name} "{escapedContent}"{eol}'
         )
         return linkRefrain
 
@@ -420,15 +445,26 @@ class MermaidWriter:
         return retString
 
     def _generateParameters(self, modelMethod: Method) -> str:
-        retString: str = ''
+        """
+        Formats method parameters for Mermaid syntax, including the parameter
+        type when present (e.g., `int size`).
+
+        Args:
+            modelMethod: The model method whose parameters are being rendered
+
+        Returns: Comma-separated Mermaid parameter list
+        """
+        parameterParts: List[str] = []
 
         for parameter in modelMethod.parameters:
             pyutParameter: Parameter = parameter
-            parameterString: str = (
-                f'{pyutParameter.name}, '
-            )
-            retString += parameterString
-        return retString.strip(', ')
+            paramType:     str       = str(pyutParameter.type.value)
+            if paramType == '':
+                parameterParts.append(pyutParameter.name)
+            else:
+                parameterParts.append(f'{paramType} {pyutParameter.name}')
+
+        return ', '.join(parameterParts)
 
     def _writeCredits(self, writeCredits: bool):
 
