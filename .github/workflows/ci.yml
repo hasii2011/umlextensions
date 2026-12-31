@@ -36,7 +36,7 @@ jobs:
           path: wxwheels
           key: wxwheels-${{ runner.os }}-py${{ matrix.python-version }}-wxPython-4.3.2
 
-      - name: Download wxPython 4.3.1 wheel from Phoenix Releases
+      - name: Download wxPython 4.3.2 wheel from Phoenix Releases
         if: steps.cache-wxwheels.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,7 +44,7 @@ jobs:
           mkdir -p wxwheels
           PY_VER_COMPACT="${{ matrix.python-version }}"
           PY_TAG="cp${PY_VER_COMPACT//./}"
-          gh release download wxPython-4.3.1 \
+          gh release download wxPython-4.3.2 \
             --repo wxWidgets/Phoenix \
             --pattern "*ubuntu2204*${PY_TAG}*.whl" \
             --dir ./wxwheels
