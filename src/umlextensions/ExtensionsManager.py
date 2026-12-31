@@ -34,6 +34,7 @@ from umlextensions.input.InputPython import InputPython
 from umlextensions.output.BaseOutputExtension import BaseOutputExtension
 
 from umlextensions.output.OutputGML import OutputGML
+from umlextensions.output.OutputMermaid import OutputMermaid
 
 from umlextensions.tools.BaseToolExtension import BaseToolExtension
 from umlextensions.tools.ToolDiagramArranger import ToolDiagramArranger
@@ -100,7 +101,7 @@ INPUT_EXTENSIONS: ExtensionList = ExtensionList(
     [InputPython]
 )
 OUTPUT_EXTENSIONS: ExtensionList = ExtensionList(
-    [OutputGML]
+    [OutputGML, OutputMermaid]
 )
 
 @dataclass

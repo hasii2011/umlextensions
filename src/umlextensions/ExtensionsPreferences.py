@@ -12,53 +12,47 @@ from codeallybasic.DynamicConfiguration import SectionName
 from codeallybasic.DynamicConfiguration import ValueDescription
 from codeallybasic.DynamicConfiguration import ValueDescriptions
 from codeallybasic.DynamicConfiguration import DynamicConfiguration
+from codeallybasic.Dimensions import Dimensions
+
 from umlshapes.types.UmlColor import UmlColor
 from umlshapes.types.UmlFontFamily import UmlFontFamily
 from umlshapes.types.UmlPosition import UmlPosition
 
+from umlextensions.Defaults import DEFAULT_ARRANGER
+from umlextensions.Defaults import DEFAULT_GML_FILENAME
+from umlextensions.Defaults import DEFAULT_BALLOON_COLOR
+from umlextensions.Defaults import DEFAULT_MARKDOWN_NAME
+from umlextensions.Defaults import DEFAULT_TIP_TEXT_COLOR
+from umlextensions.Defaults import DEFAULT_MERMAID_DIRECTION
+from umlextensions.Defaults import DEFAULT_SPRING_LAYOUT_METHOD
+from umlextensions.Defaults import DEFAULT_TIP_TITLE_TEXT_COLOR
+from umlextensions.Defaults import DEFAULT_SPRING_LAYOUT_CENTER_STR
+from umlextensions.Defaults import DEFAULT_INITIAL_SHAPE_POSITION_STR
+from umlextensions.Defaults import DEFAULT_ORTHOGONAL_LAYOUT_SIZE_STR
+from umlextensions.Defaults import DEFAULT_ORTHOGONAL_LAYOUT_TOP_LEFT_STR
+
 from umlextensions.output.mermaid.MermaidDirection import MermaidDirection
 from umlextensions.tools.diagramarranger.ArrangerType import ArrangerType
 from umlextensions.input.python.InitialShapePosition import InitialShapePosition
-from codeallybasic.Dimensions import Dimensions
 from umlextensions.tools.diagramarranger.configpanels.ForceDirectedMethod import ForceDirectedMethod
 
 MODULE_NAME:          str = 'umlextensions'
 PREFERENCES_FILENAME: str = f'{MODULE_NAME}.ini'
-
-DEFAULT_ORTHOGONAL_LAYOUT_SIZE:     Dimensions = Dimensions(512, 512)
-DEFAULT_ORTHOGONAL_LAYOUT_SIZE_STR: str        = str(DEFAULT_ORTHOGONAL_LAYOUT_SIZE)
-
-DEFAULT_ORTHOGONAL_LAYOUT_TOP_LEFT:     UmlPosition = UmlPosition(x=25, y=25)
-DEFAULT_ORTHOGONAL_LAYOUT_TOP_LEFT_STR: str         = str(DEFAULT_ORTHOGONAL_LAYOUT_TOP_LEFT)
-
-DEFAULT_INITIAL_SHAPE_POSITION:     InitialShapePosition = InitialShapePosition(x=20, y=20)
-DEFAULT_INITIAL_SHAPE_POSITION_STR: str                  = str(DEFAULT_INITIAL_SHAPE_POSITION)
-
-DEFAULT_SPRING_LAYOUT_CENTER:     UmlPosition = UmlPosition(x=800, y=600)
-DEFAULT_SPRING_LAYOUT_CENTER_STR: str         = str(DEFAULT_SPRING_LAYOUT_CENTER)
-DEFAULT_SPRING_LAYOUT_METHOD:     str         = ForceDirectedMethod.ENERGY.value
 
 MIN_ARF_SPRING_STRENGTH: float = 1.1
 MAX_ARF_SPRING_STRENGTH: float = 100.0
 MIN_ITERATION_STEP_SIZE: float = 0.001
 MAX_ITERATION_STEP_SIZE: float = 0.9
 
-DEFAULT_ARRANGER: ArrangerType = ArrangerType.SPRING
-
-DEFAULT_MERMAID_DIRECTION: str = MermaidDirection.LeftToRight.value
-
-DEFAULT_TIP_TITLE_TEXT_COLOR: str = UmlColor.BLACK.value
-DEFAULT_TIP_TEXT_COLOR:       str = UmlColor.BLACK.value
-DEFAULT_BALLOON_COLOR:        str = UmlColor.LIGHT_YELLOW.value
-
 
 SECTION_EXTENSIONS: ValueDescriptions = ValueDescriptions(
     {
         KeyName('sugiyamaStepByStep'):      ValueDescription(defaultValue='False', deserializer=SecureConversions.secureBoolean),
-        KeyName('defaultGMLFilename'):      ValueDescription(defaultValue='GmlDump.gml'),
+        KeyName('defaultGMLFilename'):      ValueDescription(defaultValue=DEFAULT_GML_FILENAME),
         KeyName('orthogonalLayoutSize'):    ValueDescription(defaultValue=DEFAULT_ORTHOGONAL_LAYOUT_SIZE_STR,     deserializer=Dimensions.deSerialize),
         KeyName('orthogonalLayoutTopLeft'): ValueDescription(defaultValue=DEFAULT_ORTHOGONAL_LAYOUT_TOP_LEFT_STR, deserializer=UmlPosition.deSerialize),
         KeyName('mermaidLayoutDirection'):  ValueDescription(defaultValue=DEFAULT_MERMAID_DIRECTION,              deserializer=MermaidDirection),
+        KeyName('defaultMarkdownName'):     ValueDescription(defaultValue=DEFAULT_MARKDOWN_NAME),
     }
 )
 
@@ -100,7 +94,6 @@ SECTION_PLANAR_LAYOUT: ValueDescriptions = ValueDescriptions(
         KeyName('planarFrameScaleFactor'): ValueDescription(defaultValue='300', deserializer=SecureConversions.secureInteger),
         KeyName('positionsScale'):         ValueDescription(defaultValue='1',   deserializer=SecureConversions.secureInteger),
     }
-
 )
 
 SECTION_FORCE_ATLAS2_LAYOUT: ValueDescriptions = ValueDescriptions(

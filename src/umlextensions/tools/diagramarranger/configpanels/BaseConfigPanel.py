@@ -20,13 +20,15 @@ from wx import SpinCtrlDouble
 
 from wx.lib.sized_controls import SizedPanel
 
-from codeallybasic.Position import Position
+from umlshapes.types.UmlPosition import UmlPosition
 
 from umlextensions.ExtensionsPreferences import ExtensionsPreferences
 from umlextensions.tools.diagramarranger.configpanels.ValueControlSpec import ControlType
 from umlextensions.tools.diagramarranger.configpanels.ValueControlSpec import UnknownControlType
 
 from umlextensions.tools.diagramarranger.configpanels.ValueControlSpec import ValueControlSpecs
+
+from codeallybasic.Position import Position
 
 from codeallyadvanced.ui.widgets.PositionControl import PositionControl
 from codeallyadvanced.ui.widgets.PositionControl import PositionParameters
@@ -149,4 +151,4 @@ class BaseConfigPanel(SizedPanel):
         return helpButton
 
     def _onLayoutCenterChanged(self, newPosition: Position):
-        self._preferences.layoutCenter = newPosition
+        self._preferences.layoutCenter = UmlPosition(x=newPosition.x, y=newPosition.y)

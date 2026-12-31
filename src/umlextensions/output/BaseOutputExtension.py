@@ -33,7 +33,7 @@ class BaseOutputExtension(BaseExtension, ABC):
 
         * Mermaid
         * PDF
-        * Images (png, jpg, bmp, etc
+        * Images (png, jpg, bmp, etc.
         * Generate Python code
         * Generate Java code
 
@@ -115,7 +115,7 @@ class BaseOutputExtension(BaseExtension, ABC):
         Use this method to query the end-user for any additional export options
 
         Returns:
-            if False, the export is cancelled
+            if False, the export is canceled
         """
         pass
 

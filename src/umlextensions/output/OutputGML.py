@@ -1,5 +1,5 @@
 
-from typing import cast
+from typing import Optional
 
 from logging import Logger
 from logging import getLogger
@@ -35,7 +35,7 @@ class OutputGML(BaseOutputExtension):
 
         self._outputFormat  = OutputFormat(formatName=FORMAT_NAME, fileSuffix=FILE_SUFFIX, description=EXTENSION_DESCRIPTION)
 
-        self._exportResponse: SingleFileRequestResponse = cast(SingleFileRequestResponse, None)
+        self._exportResponse: Optional[SingleFileRequestResponse] = None
 
     def setExportOptions(self) -> bool:
 
@@ -43,12 +43,15 @@ class OutputGML(BaseOutputExtension):
 
         self._exportResponse = self.askForFileToExport(defaultFileName=defaultFileName)
 
+        assert self._exportResponse is not None, 'I need something'
         if self._exportResponse.cancelled is True:
             return False
         else:
             return True
 
     def write(self) -> bool:
+
+        assert self._exportResponse is not None, 'setExportOptions must be called before write'
 
         gmlExporter: GMLExporter = GMLExporter()
 

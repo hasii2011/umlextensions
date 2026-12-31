@@ -33,6 +33,7 @@ from umlmodel.Text import Text
 from umlmodel.enumerations.Stereotype import Stereotype
 from umlmodel.enumerations.Visibility import Visibility
 
+from umlshapes.ShapeTypes import UmlShapes
 from umlshapes.ShapeTypes import UmlLinkGenre
 from umlshapes.ShapeTypes import UmlShapeGenre
 
@@ -96,7 +97,7 @@ class MermaidWriter:
 
         self._writeCredits(writeCredits=writeCredits)
 
-    def translate(self, umlShapes: ExtendedUmlShapes):
+    def translate(self, umlShapes: UmlShapes | ExtendedUmlShapes):
 
         mermaidString: str              = f'```mermaid{eol}'
         direction:     MermaidDirection = self._preferences.mermaidLayoutDirection
@@ -206,7 +207,7 @@ class MermaidWriter:
         )
         return generatedString
 
-    def _getLinkedNoteIds(self, umlShapes: ExtendedUmlShapes) -> LinkedNoteIds:
+    def _getLinkedNoteIds(self, umlShapes: UmlShapes | ExtendedUmlShapes) -> LinkedNoteIds:
         """
         Collects the model IDs of notes referenced by a UmlNoteLink.
 
@@ -234,7 +235,7 @@ class MermaidWriter:
 
         return linkedNoteIds
 
-    def _generateLinksStanza(self, umlShapes: ExtendedUmlShapes) -> str:
+    def _generateLinksStanza(self, umlShapes: UmlShapes | ExtendedUmlShapes) -> str:
         """
         Make a pass through creating links
         Args:

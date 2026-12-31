@@ -63,6 +63,7 @@ Repository = 'https://github.com/hasii2011/umlextensions'
 where = ['src']
 
 [tool.setuptools.package-data]
+'umlextensions'           = ['*.pyi']
 'umlextensions.resources' = ['loggingConfiguration.json']
 
 [tool.setuptools.dynamic]
