@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: wxwheels
-          key: wxwheels-${{ runner.os }}-py${{ matrix.python-version }}-wxPython-4.3.1
+          key: wxwheels-${{ runner.os }}-py${{ matrix.python-version }}-wxPython-4.3.2
 
       - name: Download wxPython 4.3.1 wheel from Phoenix Releases
         if: steps.cache-wxwheels.outputs.cache-hit != 'true'
