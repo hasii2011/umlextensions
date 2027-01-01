@@ -35,6 +35,7 @@ dependencies = [
     'pyorthogonalrouting>=2.0.2',
     'orthogonal>=1.3.4',
     'pyforcedirectedlayout>=2.2.0',
+    'orthogonalrouting>=1.0.0'
 ]
 
 [project.optional-dependencies]

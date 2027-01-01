@@ -40,6 +40,7 @@ from umlextensions.tools.BaseToolExtension import BaseToolExtension
 from umlextensions.tools.ToolDiagramArranger import ToolDiagramArranger
 from umlextensions.tools.ToolForceDirectedLayout import ToolForceDirectedLayout
 from umlextensions.tools.ToolOrthogonalLayout import ToolOrthogonalLayout
+from umlextensions.tools.ToolOrthogonalLines import ToolOrthogonalLines
 from umlextensions.tools.ToolOrthogonalRouting import ToolOrthogonalRouting
 
 from umlextensions.tools.ToolSugiyama import ToolSugiyama
@@ -95,7 +96,7 @@ class ToolExtensionMap(BaseExtensionMap):
 
 
 TOOL_EXTENSIONS: ExtensionList = ExtensionList(
-    [ToolDiagramArranger, ToolSugiyama, ToolOrthogonalRouting, ToolOrthogonalLayout, ToolForceDirectedLayout]
+    [ToolDiagramArranger, ToolSugiyama, ToolOrthogonalRouting, ToolOrthogonalLayout, ToolForceDirectedLayout, ToolOrthogonalLines]
 )
 INPUT_EXTENSIONS: ExtensionList = ExtensionList(
     [InputPython]
